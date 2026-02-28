@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Emotion Detector - Watson NLP</title>
+  <style>
+    .center-heading { text-align: center; }
+    body { font-family: system-ui, sans-serif; max-width: 640px; margin: 2rem auto; padding: 0 1rem; }
+    textarea { width: 100%; min-height: 100px; padding: 8px; margin: 8px 0; }
+    button { padding: 8px 16px; cursor: pointer; background: #2563eb; color: #fff; border: none; border-radius: 6px; }
+    button:hover { background: #1d4ed8; }
+    #result, #error { margin-top: 1rem; padding: 12px; border-radius: 8px; }
+    #result { background: #ecfdf5; color: #065f46; }
+    #error { background: #fef2f2; color: #991b1b; }
+  </style>
+</head>
+<body>
+  <h1 class="center-heading">NLP - Emotion Detection using Watson</h1>
+  <p class="center-heading">Please enter the text to be analyzed</p>
+
+  <form id="emotionForm">
+    <textarea name="textToAnalyze" id="textToAnalyze" placeholder="Escribe aquí el texto..."></textarea>
+    <button type="submit">Run Emotion Detection</button>
+  </form>
+
+  <div id="result" style="display:none;"></div>
+  <div id="error" style="display:none;"></div>
+
+  <script>
+    document.getElementById('emotionForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      var text = document.getElementById('textToAnalyze').value.trim();
+      var resultDiv = document.getElementById('result');
+      var errorDiv = document.getElementById('error');
+      resultDiv.style.display = 'none';
+      errorDiv.style.display = 'none';
+
+      var url = '/emotionDetector?textToAnalyze=' + encodeURIComponent(text);
+      fetch(url)
+        .then(function(res) {
+          return res.text().then(function(body) {
+            if (res.status === 400) {
+              errorDiv.textContent = body || 'Invalid text! Please try again!';
+              errorDiv.style.display = 'block';
+            } else {
+              resultDiv.textContent = body;
+              resultDiv.style.display = 'block';
+            }
+          });
+        })
+        .catch(function() {
+          errorDiv.textContent = 'Error de conexión. Intenta de nuevo.';
+          errorDiv.style.display = 'block';
+        });
+    });
+  </script>
+</body>
+</html>
