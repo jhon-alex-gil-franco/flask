@@ -1,0 +1,15 @@
+$ source venv/bin/activate
+$ python -c "
+from EmotionDetection.emotion_detection import emotion_detector
+print('=== Formato de salida (entrada vacía) ===')
+print(emotion_detector(''))
+print()
+print('=== Formato de salida (texto analizado) ===')
+print(emotion_detector('I am so happy today'))
+"
+
+=== Formato de salida (entrada vacía) ===
+{'anger': None, 'disgust': None, 'fear': None, 'joy': None, 'sadness': None, 'dominant_emotion': None}
+
+=== Formato de salida (texto analizado) ===
+{'anger': 0.1, 'disgust': 0.05, 'fear': 0.02, 'joy': 0.85, 'sadness': 0.1, 'dominant_emotion': 'joy'}

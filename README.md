@@ -13,8 +13,24 @@ Aplicación de detección de emociones utilizando la biblioteca Watson NLP. Anal
 
 ## Requisitos
 
-- Python 3.8+
+- Python 3.11 (recomendado) o 3.8+
 - Flask, requests
+
+## Entorno virtual (recomendado)
+
+Para evitar conflictos con otras versiones de Python o librerías, usa un entorno virtual:
+
+```bash
+# Crear el entorno virtual (usa Python 3.11 si está instalado)
+python3.11 -m venv venv
+# o: python3 -m venv venv
+
+# Activar (macOS/Linux)
+source venv/bin/activate
+
+# Instalar dependencias
+pip install -r requirements.txt
+```
 
 ## Instalación
 
@@ -30,7 +46,7 @@ pip install -r requirements.txt
 python server.py
 ```
 
-2. Abrir en el navegador: http://localhost:5000
+2. Abrir en el navegador: http://localhost:5001
 
 3. Introducir texto y pulsar "Run Emotion Detection".
 

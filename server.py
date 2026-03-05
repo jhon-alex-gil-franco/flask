@@ -2,13 +2,36 @@
 Servidor Flask para la aplicación de detección de emociones con Watson NLP.
 Despliegue web de la aplicación (Tarea 6).
 Manejo de errores para entrada en blanco (Tarea 7).
-Análisis estático: ejecutar con pylint server.py (Tarea 8).
+Análisis estático (Tarea 8): ejecutar con pylint server.py
+o con: python server.py --static-analysis
 """
+import os
+import subprocess
+import sys
+
 from flask import Flask, render_template, request
 
 from EmotionDetection.emotion_detection import emotion_detector
 
 app = Flask("Emotion Detector")
+
+
+def run_static_code_analysis():
+    """
+    Ejecuta el análisis de código estático con pylint sobre este módulo.
+    Demuestra la funcionalidad de análisis estático (Tarea 8).
+    """
+    script_dir = os.path.dirname(os.path.abspath(__file__))
+    result = subprocess.run(
+        [sys.executable, "-m", "pylint", "server.py"],
+        capture_output=True,
+        text=True,
+        timeout=30,
+        check=False,
+        cwd=script_dir,
+    )
+    print(result.stdout or result.stderr or "Análisis completado.")
+    return result.returncode
 
 
 @app.route("/")
@@ -50,4 +73,8 @@ def analyze_emotion():
 
 
 if __name__ == "__main__":
-    app.run(host="0.0.0.0", port=5000)
+    # Tarea 8: ejecución de análisis de código estático (pylint)
+    if len(sys.argv) > 1 and sys.argv[1] in ("--static-analysis", "-s"):
+        run_static_code_analysis()
+    else:
+        app.run(host="0.0.0.0", port=5001)

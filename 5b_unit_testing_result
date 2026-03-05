@@ -1,0 +1,18 @@
+(venv) jhongil@Mac-mini-de-Jhon flask % python test_emotion_detection.py -v
+test_anger (__main__.TestEmotionDetector.test_anger)
+Emoción dominante: anger. ... ok
+test_disgust (__main__.TestEmotionDetector.test_disgust)
+Emoción dominante: disgust. ... ok
+test_empty_input (__main__.TestEmotionDetector.test_empty_input)
+Entrada vacía: dominant_emotion debe ser None. ... ok
+test_fear (__main__.TestEmotionDetector.test_fear)
+Emoción dominante: fear. ... ok
+test_joy (__main__.TestEmotionDetector.test_joy)
+Emoción dominante: joy. ... ok
+test_sadness (__main__.TestEmotionDetector.test_sadness)
+Emoción dominante: sadness. ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.002s
+
+OK

@@ -1,0 +1,16 @@
+$ cd /Users/jhongil/Documents/data/flask
+$ source venv/bin/activate
+$ python -c "
+from EmotionDetection.emotion_detection import emotion_detector
+print('Importación exitosa.')
+result = emotion_detector('')
+print('Prueba con entrada vacía:', result)
+assert result['dominant_emotion'] is None
+print('dominant_emotion es None: True')
+print('Aplicación importada y probada sin errores.')
+"
+
+Importación exitosa.
+Prueba con entrada vacía: {'anger': None, 'disgust': None, 'fear': None, 'joy': None, 'sadness': None, 'dominant_emotion': None}
+dominant_emotion es None: True
+Aplicación importada y probada sin errores.

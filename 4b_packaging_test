@@ -1,0 +1,4 @@
+(venv) jhongil@Mac-mini-de-Jhon flask % python -c "import EmotionDetection; print('Paquete EmotionDetection importado correctamente.'); print('Módulo:', EmotionDetection); print('EmotionDetection es un paquete válido.')"
+Paquete EmotionDetection importado correctamente.
+Módulo: <module 'EmotionDetection' from '/Users/jhongil/Documents/data/flask/EmotionDetection/__init__.py'>
+EmotionDetection es un paquete válido.
