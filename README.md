@@ -1,8 +1,8 @@
 # Emotion Detection - Watson NLP
 
-**Nombre del proyecto:** Emotion Detection con Watson NLP y Flask  
+**Nombre del proyecto:** Final Project  
 
-Aplicación de detección de emociones utilizando la biblioteca Watson NLP. Analiza texto en inglés y devuelve las puntuaciones de emociones (anger, disgust, fear, joy, sadness) y la emoción dominante.
+Aplicación de detección de emociones (Emotion Detection con Watson NLP y Flask) utilizando la biblioteca Watson NLP. Analiza texto en inglés y devuelve las puntuaciones de emociones (anger, disgust, fear, joy, sadness) y la emoción dominante.
 
 ## Estructura del proyecto
 
@@ -46,7 +46,7 @@ pip install -r requirements.txt
 python server.py
 ```
 
-2. Abrir en el navegador: http://localhost:5001
+2. Abrir en el navegador: http://localhost:5000
 
 3. Introducir texto y pulsar "Run Emotion Detection".
 

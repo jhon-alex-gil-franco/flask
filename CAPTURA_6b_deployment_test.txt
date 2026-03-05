@@ -1,0 +1,21 @@
+Instrucciones para la captura 6b_deployment_test.png (Pregunta 11)
+
+1. En la raíz del proyecto, activa el venv y ejecuta:
+   source venv/bin/activate
+   python server.py
+
+2. Abre el navegador en: http://localhost:5000
+   (La rúbrica pide localhost:5000; el servidor ya está configurado en ese puerto.)
+
+3. En la página:
+   - Escribe un texto en el cuadro (ej.: "I am so happy today").
+   - Pulsa el botón "Run Emotion Detection".
+
+4. Cuando aparezca la respuesta formateada (con anger, disgust, fear, joy, sadness y "The dominant emotion is ..."), haz la captura de pantalla.
+
+5. La captura debe mostrar:
+   - La barra de direcciones con http://localhost:5000
+   - El texto que introdujiste
+   - La respuesta de la aplicación (resultado de la detección de emociones)
+
+6. Guarda la imagen como: 6b_deployment_test.png
